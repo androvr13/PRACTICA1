@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carrito - KONCEPT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+.media-img{
+    width:120px;
+    height:120px;
+    object-fit:cover;
+    float:right;
+    margin-left:15px;
+}
+
+.vista{
+    display:none;
+}
+
+#carrito-full{
+    display:block;
+}
+
+#carrito-1:target,
+#carrito-vacio:target,
+#checkout:target{
+    display:block;
+}
+
+body:has(#carrito-1:target) #carrito-full,
+body:has(#carrito-vacio:target) #carrito-full,
+body:has(#checkout:target) #carrito-full{
+    display:none;
+}
+
+body:has(#carrito-vacio:target) #carrito-1,
+body:has(#checkout:target) #carrito-1{
+    display:none;
+}
+
+.card-resumen{
+    --bs-card-bg: #7c631d9d !important;
+    color: white;
+}
+
+body{
+    background-color: darkolivegreen;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+<div class="container">
+<a class="navbar-brand" href="P01_index.html">KONCEPT</a>
+</div>
+</nav>
+
+<div class="container my-5">
+
+<!-- ================================================= -->
+<!-- 🛒 CARRITO COMPLETO (2 PRODUCTOS) -->
+<!-- ================================================= -->
+<div id="carrito-full" class="vista">
+
+<h2 class="mb-4 text-white fw-bold">Productos en tu carrito</h2>
+
+<!-- PRODUCTO 1 -->
+<div class="d-flex align-items-start border rounded p-4 mb-4 shadow-sm"
+style="background-color: #7c631d9d;">
+<div class="flex-grow-1 text-white">
+<h4>
+Póster NOISE 61x91
+<a href="#carrito-1" class="btn btn-sm btn-danger ms-2">Eliminar</a>
+</h4>
+<p>Precio: $420 MXN</p>
+<label>Cantidad:</label>
+<input type="number" class="form-control w-25" value="1" min="1">
+</div>
+<img src="poster noise.jpeg" class="media-img">
+</div>
+
+<!-- PRODUCTO 2 -->
+<div class="d-flex align-items-start border rounded p-4 mb-4 shadow-sm"
+style="background-color: #7c631d9d;">
+<div class="flex-grow-1 text-white">
+<h4>
+Póster ANAVRIN 42x59.4
+<a href="#carrito-1" class="btn btn-sm btn-danger ms-2">Eliminar</a>
+</h4>
+<p>Precio: $280 MXN</p>
+<label>Cantidad:</label>
+<input type="number" class="form-control w-25" value="1" min="1">
+</div>
+<img src="poster anavrin.jpeg" class="media-img">
+</div>
+
+<div class="card p-4 card-resumen">
+<h4>Resumen</h4>
+<p>Subtotal: $700 MXN</p>
+<p>Envío: $100 MXN</p>
+<h5>Total: $800 MXN</h5>
+
+<!-- BOTÓN PROCEDER AL PAGO -->
+<a href="#checkout" class="btn btn-dark mt-3 w-100">
+Proceder al pago
+</a>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- 🛒 CARRITO CON 1 PRODUCTO -->
+<!-- ================================================= -->
+<div id="carrito-1" class="vista">
+
+<h2 class="mb-4 text-white">Productos en tu carrito</h2>
+
+<div class="d-flex align-items-start border rounded p-4 mb-4 shadow-sm"
+style="background-color: #7c631d9d;">
+<div class="flex-grow-1 text-white">
+<h4>
+Póster NOISE 61x91
+<a href="#carrito-vacio" class="btn btn-sm btn-danger ms-2">Eliminar</a>
+</h4>
+<p>Precio: $420 MXN</p>
+<label>Cantidad:</label>
+<input type="number" class="form-control w-25" value="1" min="1">
+</div>
+<img src="poster noise.jpeg" class="media-img">
+</div>
+
+<div class="card p-4 card-resumen">
+<p>Subtotal: $420 MXN</p>
+<p>Envío: $100 MXN</p>
+<h5>Total: $520 MXN</h5>
+
+<a href="#checkout" class="btn btn-dark mt-3 w-100">
+Proceder al pago
+</a>
+
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- 💳 CHECKOUT -->
+<!-- ================================================= -->
+<div id="checkout" class="vista text-center">
+
+<div class="card p-5 shadow" style="background-color: #7c631d9d;">
+<h2 class="text-success text-white">¡Compra realizada con éxito! 🎉</h2>
+<p class="mt-3 text-white">Gracias por apoyar KONCEPT.</p>
+<a href="#P01_index.html" class="btn btn-dark mt-3">
+Volver a la tienda
+</a>
+</div>
+
+</div>
+
+<!-- ================================================= -->
+<!-- 🗑 CARRITO VACÍO -->
+<!-- ================================================= -->
+<div id="carrito-vacio" class="vista text-center">
+
+<div class="card p-5 shadow text-white" style="background-color: #7c631d9d;">
+
+<h4 class="mb-4 text-white">Tu carrito está vacío</h4>
+
+<div class="d-flex justify-content-center">
+<img src="https://media.giphy.com/media/3o6ZtaO9BZHcOjmErm/giphy.gif"
+class="img-fluid mb-4"
+style="max-width:250px;">
+</div>
+
+<h5>Total: $0 MXN</h5>
+
+<!-- NO HAY BOTÓN DE PAGO AQUÍ -->
+<a href="#carrito-full" class="btn btn-dark mt-3">
+Simular carrito lleno
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
